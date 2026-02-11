@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة رمضان السعيدة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    * {
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.6)); }
+      50% { filter: drop-shadow(0 0 20px rgba(255, 193, 7, 0.9)); }
+    }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes pulse-star {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes correct-bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    .lantern {
+      animation: float 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+    }
+    
+    .star {
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(139, 69, 19, 0.2);
+    }
+    
+    .btn-bounce {
+      transition: all 0.2s ease;
+    }
+    
+    .btn-bounce:hover {
+      transform: scale(1.05);
+    }
+    
+    .btn-bounce:active {
+      transform: scale(0.95);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .correct-answer {
+      animation: correct-bounce 0.5s ease;
+    }
+    
+    .wrong-answer {
+      animation: shake 0.5s ease;
+    }
+
+    .difficulty-btn {
+      transition: all 0.3s ease;
+    }
+
+    .difficulty-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .difficulty-btn.active {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+    }
+
+    .stats-card {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(255, 152, 0, 0.1));
+      border: 2px solid rgba(255, 193, 7, 0.3);
+      border-radius: 16px;
+      padding: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .stats-card:hover {
+      border-color: rgba(255, 193, 7, 0.6);
+      box-shadow: 0 0 20px rgba(255, 193, 7, 0.2);
+    }
+
+    .mobile-responsive {
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-gradient-to-b from-indigo-900 via-purple-900 to-indigo-950">
+  <div id="app" class="min-h-full w-full bg-gradient-to-b from-indigo-900 via-purple-900 to-indigo-950 relative overflow-hidden"><!-- نجوم متحركة -->
+   <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <svg class="star absolute top-10 left-10 w-3 h-3 text-yellow-200" style="animation-delay: 0s;" viewbox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
+    </svg>
+    <svg class="star absolute top-20 right-20 w-2 h-2 text-yellow-100" style="animation-delay: 0.5s;" viewbox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" />
+    </svg>
+   </div><!-- القمر العائم -->
+   <div class="absolute top-8 left-8">
+    <svg class="w-16 h-16 text-yellow-300 lantern" viewbox="0 0 100 100" fill="currentColor"><path d="M50 10 C25 10 10 35 10 55 C10 80 30 95 55 95 C40 85 35 65 40 45 C45 25 60 15 80 15 C70 10 60 10 50 10 Z" />
+    </svg>
+   </div><!-- المحتوى الرئيسي -->
+   <div class="relative z-10 flex flex-col items-center justify-center min-h-full p-4 py-8"><!-- شاشة الترحيب -->
+    <div id="welcome-screen" class="text-center max-w-2xl mx-auto fade-in w-full">
+     <div class="flex justify-center mb-6">
+      <svg class="lantern w-32 h-40" viewbox="0 0 100 140"><defs>
+        <lineargradient id="lanternGold" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#FFD700" />
+         <stop offset="50%" style="stop-color:#FFA500" />
+         <stop offset="100%" style="stop-color:#FF8C00" />
+        </lineargradient>
+       </defs> <ellipse cx="50" cy="8" rx="8" ry="6" fill="url(#lanternGold)" /> <path d="M30 20 L70 20 L65 35 L35 35 Z" fill="url(#lanternGold)" /> <path d="M35 35 Q25 70 35 105 L65 105 Q75 70 65 35 Z" fill="#FFF8DC" opacity="0.9" />
+      </svg>
+     </div>
+     <h1 id="main-title" class="text-4xl md:text-5xl font-extrabold text-yellow-300 mb-4 drop-shadow-lg">رحلة رمضان السعيدة</h1>
+     <p id="welcome-text" class="text-xl text-purple-200 mb-8">هيا نتعلم عن شهر رمضان المبارك بطريقة ممتعة! 🌙</p><!-- إدخال اسم اللاعب -->
+     <div class="mb-6 bg-white/10 backdrop-blur rounded-2xl p-6"><label for="player-name" class="block text-yellow-300 text-xl font-bold mb-3">👤 اكتب اسمك</label> <input type="text" id="player-name" class="w-full px-6 py-4 rounded-xl text-center text-2xl font-bold bg-white text-purple-900 placeholder-purple-400 focus:outline-none focus:ring-4 focus:ring-yellow-400 transition-all" placeholder="مثلاً: أحمد">
+     </div><!-- اختيار وضع اللعب -->
+     <div class="mb-8 bg-white/10 backdrop-blur rounded-2xl p-6">
+      <p class="text-yellow-300 text-xl font-bold mb-4">🎮 اختر وضع اللعب</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><button id="mode-classic" onclick="selectMode('classic', this)" class="mode-btn active bg-gradient-to-br from-blue-500 to-blue-600 text-white font-bold py-4 px-4 rounded-2xl shadow-lg text-base transition-all"> 📚 الكلاسيكي </button> <button id="mode-timed" onclick="selectMode('timed', this)" class="mode-btn bg-gradient-to-br from-orange-500 to-orange-600 text-white font-bold py-4 px-4 rounded-2xl shadow-lg text-base transition-all"> ⏱️ مع الوقت </button> <button id="mode-survival" onclick="selectMode('survival', this)" class="mode-btn bg-gradient-to-br from-red-500 to-red-600 text-white font-bold py-4 px-4 rounded-2xl shadow-lg text-base transition-all"> 🔥 البقاء </button>
+      </div>
+     </div><!-- مستوى الصعوبة -->
+     <div class="mb-8 bg-white/10 backdrop-blur rounded-2xl p-6">
+      <p class="text-yellow-300 text-xl font-bold mb-4">📊 مستوى الصعوبة</p>
+      <div class="grid grid-cols-3 gap-4"><button id="easy-btn" onclick="selectDifficulty('easy', this)" class="difficulty-btn active bg-gradient-to-br from-green-500 to-green-600 text-white font-bold py-3 px-3 rounded-2xl shadow-lg text-sm"> 🌱 سهل </button> <button id="medium-btn" onclick="selectDifficulty('medium', this)" class="difficulty-btn bg-gradient-to-br from-yellow-500 to-yellow-600 text-white font-bold py-3 px-3 rounded-2xl shadow-lg text-sm"> ⭐ متوسط </button> <button id="hard-btn" onclick="selectDifficulty('hard', this)" class="difficulty-btn bg-gradient-to-br from-red-500 to-red-600 text-white font-bold py-3 px-3 rounded-2xl shadow-lg text-sm"> 🔥 صعب </button>
+      </div>
+     </div><!-- إحصائيات سريعة -->
+     <div class="grid grid-cols-3 gap-3 mb-8">
+      <div class="stats-card text-center">
+       <p class="text-yellow-400 text-2xl font-bold" id="stat-games">0</p>
+       <p class="text-purple-200 text-sm">لعبات</p>
+      </div>
+      <div class="stats-card text-center">
+       <p class="text-green-400 text-2xl font-bold" id="stat-best">0</p>
+       <p class="text-purple-200 text-sm">أفضل درجة</p>
+      </div>
+      <div class="stats-card text-center">
+       <p class="text-blue-400 text-2xl font-bold" id="stat-accuracy">0%</p>
+       <p class="text-purple-200 text-sm">دقة</p>
+      </div>
+     </div><button id="start-btn" onclick="startGame()" class="btn-bounce bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-2xl font-bold py-4 px-12 rounded-full shadow-lg hover:shadow-xl w-full md:w-auto"> ابدأ المغامرة! 🚀 </button>
+    </div><!-- شاشة اللعبة -->
+    <div id="game-screen" class="hidden w-full max-w-3xl mx-auto"><!-- شريط رأسي -->
+     <div class="flex items-center justify-between mb-4 bg-white/10 backdrop-blur rounded-2xl p-4"><button onclick="pauseGame()" class="btn-bounce bg-purple-600/50 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-lg"> ⏸️ إيقاف </button>
+      <div class="text-center flex-1">
+       <p class="text-yellow-300 font-bold text-lg" id="mode-display"></p>
+      </div>
+      <div id="timer-display" class="text-yellow-300 font-bold text-2xl">
+      </div>
+     </div><!-- الإحصائيات والتقدم -->
+     <div class="grid grid-cols-4 gap-3 mb-6">
+      <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-center">
+       <p class="text-yellow-300 text-xl font-bold" id="combo-count">0</p>
+       <p class="text-purple-200 text-xs">🔥 سلسلة</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-center">
+       <p class="text-green-300 text-xl font-bold" id="current-score">0</p>
+       <p class="text-purple-200 text-xs">الدرجة</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-center">
+       <p class="text-blue-300 text-xl font-bold" id="question-count">1/10</p>
+       <p class="text-purple-200 text-xs">سؤال</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-center">
+       <p class="text-purple-300 text-xl font-bold" id="accuracy-display">100%</p>
+       <p class="text-purple-200 text-xs">دقة</p>
+      </div>
+     </div><!-- شريط التقدم -->
+     <div class="bg-purple-800/50 rounded-full p-2 mb-6">
+      <div id="progress-bar" class="h-3 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+     </div><!-- بطاقة السؤال -->
+     <div id="question-card" class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-6 md:p-8 shadow-2xl card-hover fade-in">
+      <div id="question-type" class="inline-block bg-purple-600 text-white text-sm font-bold px-4 py-1 rounded-full mb-4">
+       اختر الإجابة الصحيحة
+      </div>
+      <h2 id="question-text" class="text-2xl md:text-3xl font-bold text-purple-900 mb-6 leading-relaxed">ما هو الشهر الذي يصوم فيه المسلمون؟</h2>
+      <div id="question-image" class="flex justify-center mb-6">
+      </div>
+      <div id="answers-container" class="grid gap-3">
+      </div>
+      <div id="feedback" class="hidden mt-6 p-4 rounded-2xl text-center">
+       <p id="feedback-text" class="text-xl font-bold"></p>
+       <p id="feedback-detail" class="text-lg mt-2"></p>
+      </div><button id="next-btn" onclick="nextQuestion()" class="hidden btn-bounce w-full mt-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xl font-bold py-4 rounded-full shadow-lg"> التالي ➡️ </button>
+     </div>
+    </div><!-- قائمة الإيقاف -->
+    <div id="pause-menu" class="hidden fixed inset-0 bg-black/50 backdrop-blur flex items-center justify-center z-50">
+     <div class="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-3xl p-8 text-center max-w-md mx-auto">
+      <h2 class="text-4xl font-bold text-yellow-300 mb-6">⏸️ اللعبة موقوفة</h2>
+      <div class="space-y-4"><button onclick="resumeGame()" class="btn-bounce w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xl font-bold py-4 rounded-full shadow-lg"> ✓ استمرار </button> <button onclick="restartFromPause()" class="btn-bounce w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xl font-bold py-4 rounded-full shadow-lg"> 🔄 إعادة </button> <button onclick="exitToMenu()" class="btn-bounce w-full bg-gradient-to-r from-orange-500 to-orange-600 text-white text-xl font-bold py-4 rounded-full shadow-lg"> 🏠 القائمة </button>
+      </div>
+     </div>
+    </div><!-- شاشة النتائج -->
+    <div id="result-screen" class="hidden text-center max-w-2xl mx-auto fade-in w-full">
+     <div class="flex justify-center mb-6">
+      <svg class="w-40 h-40 lantern" viewbox="0 0 100 100"><defs>
+        <lineargradient id="trophyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#FFD700" />
+         <stop offset="100%" style="stop-color:#FFD700" />
+        </lineargradient>
+       </defs> <path d="M30 20 L70 20 L65 55 Q50 70 35 55 Z" fill="url(#trophyGold)" /> <rect x="40" y="60" width="20" height="15" fill="url(#trophyGold)" /> <rect x="30" y="75" width="40" height="10" rx="3" fill="url(#trophyGold)" />
+      </svg>
+     </div>
+     <h1 id="result-title" class="text-4xl md:text-5xl font-extrabold text-yellow-300 mb-4">أحسنت! 🎉</h1>
+     <div class="bg-white/20 backdrop-blur rounded-3xl p-8 mb-6">
+      <div class="grid grid-cols-3 gap-4 mb-6">
+       <div class="bg-white/10 rounded-2xl p-4">
+        <p class="text-yellow-300 text-3xl font-bold" id="final-score">0</p>
+        <p class="text-purple-200">النقاط</p>
+       </div>
+       <div class="bg-white/10 rounded-2xl p-4">
+        <p class="text-green-300 text-3xl font-bold" id="result-correct">0</p>
+        <p class="text-purple-200">صحيح</p>
+       </div>
+       <div class="bg-white/10 rounded-2xl p-4">
+        <p class="text-blue-300 text-3xl font-bold" id="result-accuracy">0%</p>
+        <p class="text-purple-200">دقة</p>
+       </div>
+      </div>
+      <p id="score-message" class="text-xl text-purple-200 mb-4"></p>
+     </div>
+     <div class="flex gap-4 flex-col md:flex-row justify-center"><button onclick="startGame()" class="btn-bounce bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-xl font-bold py-4 px-8 rounded-full shadow-lg flex-1"> لعبة أخرى 🔄 </button> <button onclick="goToMenu()" class="btn-bounce bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xl font-bold py-4 px-8 rounded-full shadow-lg flex-1"> القائمة 🏠 </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // ============ قاعدة البيانات ============
+    const easyQuestions = [
+      {
+        category: 'الصيام',
+        question: 'ما هو الشهر الذي يصوم فيه المسلمون؟',
+        options: ['شهر رمضان', 'شهر شعبان', 'شهر محرم', 'شهر رجب'],
+        correct: 0,
+        explanation: 'نعم! رمضان هو شهر الصيام المبارك 🌙'
+      },
+      {
+        category: 'الصيام',
+        question: 'متى يبدأ الصيام في رمضان؟',
+        options: ['من طلوع الفجر', 'من منتصف الليل', 'من طلوع الشمس', 'من الظهر'],
+        correct: 0,
+        explanation: 'صحيح! نبدأ الصيام من طلوع الفجر 🌅'
+      },
+      {
+        category: 'الصيام',
+        question: 'متى ننهي الصيام؟',
+        options: ['عند غروب الشمس', 'عند منتصف الليل', 'عند العصر', 'عند الظهر'],
+        correct: 0,
+        explanation: 'أحسنت! نفطر عند غروب الشمس 🌇'
+      },
+      {
+        category: 'السحور والإفطار',
+        question: 'ما هي الوجبة التي نأكلها قبل الفجر في رمضان؟',
+        options: ['السحور', 'الإفطار', 'الغداء', 'العشاء'],
+        correct: 0,
+        explanation: 'صحيح! السحور بركة ونأكله قبل الفجر 🥛'
+      },
+      {
+        category: 'السحور والإفطار',
+        question: 'بماذا يُستحب أن نفطر؟',
+        options: ['بالتمر والماء', 'بالحلوى', 'بالعصير فقط', 'بالخبز'],
+        correct: 0,
+        explanation: 'ممتاز! التمر والماء سنة نبينا 🌴'
+      },
+      {
+        category: 'ليلة القدر',
+        question: 'في أي ليالٍ نبحث عن ليلة القدر؟',
+        options: ['العشر الأواخر من رمضان', 'أول ليلة', 'منتصف الشهر', 'آخر ليلة فقط'],
+        correct: 0,
+        explanation: 'صحيح! ليلة القدر في العشر الأواخر ✨'
+      },
+      {
+        category: 'الدعاء',
+        question: 'ماذا نقول عند الإفطار؟',
+        options: ['اللهم لك صمت وعلى رزقك أفطرت', 'سبحان الله', 'الحمد لله', 'الله أكبر'],
+        correct: 0,
+        explanation: 'صحيح! هذا دعاء الإفطار المشروع 📖'
+      },
+      {
+        category: 'حسن الخلق',
+        question: 'كيف نتعامل مع جيراننا في رمضان؟',
+        options: ['نهديهم الطعام ونحسن إليهم', 'نتجاهلهم', 'نزعجهم', 'لا نتكلم معهم'],
+        correct: 0,
+        explanation: 'رائع! حسن الجوار من أخلاق المسلم 🏠'
+      },
+      {
+        category: 'الصيام',
+        question: 'هل يجوز للمريض أن يفطر في رمضان؟',
+        options: ['نعم يجوز', 'لا يجوز', 'فقط في حالات معينة', 'يجب الاستشارة'],
+        correct: 0,
+        explanation: 'صحيح! الله يسر على المريض 💚'
+      },
+      {
+        category: 'الصدقة',
+        question: 'ما أهمية الصدقة في رمضان؟',
+        options: ['تساعد المحتاجين وتطهر النفس', 'ليس لها فائدة', 'تزيد الحزن', 'لا تأثير لها'],
+        correct: 0,
+        explanation: 'أحسنت! الصدقة تطهر النفس وتساعد الآخرين 💝'
+      }
+    ];
+
+    const mediumQuestions = [
+      {
+        category: 'أحكام الصيام',
+        question: 'متى تجب النية للصيام؟',
+        options: ['قبل طلوع الفجر', 'في أي وقت من الليل', 'في أي وقت', 'قبل الإفطار'],
+        correct: 0,
+        explanation: 'صحيح! يجب أن تكون النية قبل الفجر 🌙'
+      },
+      {
+        category: 'ليلة القدر',
+        question: 'كم عدد ليالي ليلة القدر المحتملة؟',
+        options: ['5 ليالٍ', '10 ليالٍ', 'ليلة واحدة فقط', 'ليلتان'],
+        correct: 1,
+        explanation: 'صحيح! ليلة القدر تُرجى في 10 ليالٍ 🌠'
+      },
+      {
+        category: 'التراويح',
+        question: 'كم عدد ركعات التراويح؟',
+        options: ['20 ركعة', '8 ركعات', '30 ركعة', '40 ركعة'],
+        correct: 0,
+        explanation: 'صحيح! التراويح 20 ركعة 🕌'
+      },
+      {
+        category: 'الصيام',
+        question: 'أي مما يلي لا يبطل الصيام؟',
+        options: ['الاكتحال بالكحل', 'الأكل متعمداً', 'الشرب متعمداً', 'الاستمناء'],
+        correct: 0,
+        explanation: 'ممتاز! الكحل والعطر لا يبطلان الصيام ✨'
+      },
+      {
+        category: 'القرآن',
+        question: 'في أي شهر نزل القرآن الكريم؟',
+        options: ['في شهر رمضان', 'في شهر محرم', 'في شهر ذي الحجة', 'في شهر صفر'],
+        correct: 0,
+        explanation: 'صحيح! القرآن نزل في ليلة القدر 📖'
+      },
+      {
+        category: 'أحكام معقدة',
+        question: 'ما حكم من أكل ناسياً في نهار رمضان؟',
+        options: ['صومه صحيح ولا قضاء', 'يجب إفطار يومه', 'يجب كفارة', 'إعادة الصيام'],
+        correct: 0,
+        explanation: 'أحسنت! من أكل ناسياً فصومه صحيح 📖'
+      },
+      {
+        category: 'الدعاء',
+        question: 'دعاء الصائم مستجاب عند الإفطار',
+        options: ['صحيح', 'خطأ', 'أحياناً', 'غير معروف'],
+        correct: 0,
+        explanation: 'نعم! دعاء الصائم مستجاب عند إفطاره ✨'
+      },
+      {
+        category: 'الفضائل',
+        question: 'كان الرسول أجود الناس وأجوده في رمضان',
+        options: ['صحيح', 'خطأ', 'أحياناً', 'ليس معروفاً'],
+        correct: 0,
+        explanation: 'نعم! الصدقة والإنفاق من فضائل رمضان 💝'
+      },
+      {
+        category: 'حسن الخلق',
+        question: 'ما أعظم تأثير للصيام على الخلق؟',
+        options: ['يكسر الشهوات ويسيطر على الغضب', 'يقلل الأكل فقط', 'يزيد الحزن', 'لا تأثير له'],
+        correct: 0,
+        explanation: 'رائع! الصيام يهذب النفس والخلق 🕊️'
+      },
+      {
+        category: 'الرؤية',
+        question: 'ماذا نفعل عند رؤية هلال رمضان؟',
+        options: ['نبدأ الصيام', 'ننتظر يوماً آخر', 'نستشير الآخرين', 'لا نفعل شيء'],
+        correct: 0,
+        explanation: 'صحيح! عند رؤية الهلال نبدأ الصيام 🌙'
+      }
+    ];
+
+    const hardQuestions = [
+      {
+        category: 'الفقه المتقدم',
+        question: 'من هم المعفيون من الصيام وليس عليهم قضاء؟',
+        options: ['كبير السن والمريض المستعصي', 'الصبي', 'الحائض', 'المسافر'],
+        correct: 0,
+        explanation: 'صحيح! كبير السن والمريض المستعصي معفيون 📖'
+      },
+      {
+        category: 'أحكام معقدة',
+        question: 'ما حكم من شك هل طلع الفجر أم لا؟',
+        options: ['يحل له الأكل حتى يتيقن', 'يجب عليه الامتناع فوراً', 'ليس عليه شيء', 'يقضي اليوم'],
+        correct: 0,
+        explanation: 'أحسنت! الشك لا يقطع الصيام 🌅'
+      },
+      {
+        category: 'ليلة القدر',
+        question: 'ما فضل ليلة القدر حسب القرآن؟',
+        options: ['خير من ألف شهر', 'خير من مائة سنة', 'خير من عشرة أيام', 'خير من أسبوع'],
+        correct: 0,
+        explanation: 'صحيح! ليلة القدر خير من ألف شهر 🌟'
+      },
+      {
+        category: 'الأحكام الشرعية',
+        question: 'للمرأة الحامل والمرضع أن تفطرا إذا شقّ عليهما',
+        options: ['صحيح وعليهما القضاء', 'خطأ', 'صحيح وعليهما كفارة', 'غير معروف'],
+        correct: 0,
+        explanation: 'نعم! عليهما القضاء دون كفارة 💚'
+      },
+      {
+        category: 'أحكام الصيام',
+        question: 'من تلزمه الكفارة عن كل يوم أفطره؟',
+        options: ['الشيخ الكبير إطعام 60 مسكيناً', 'المريض البسيط', 'المسافر', 'الحائض'],
+        correct: 0,
+        explanation: 'أحسنت! الشيخ الكبير والمريض المستعصي 📖'
+      },
+      {
+        category: 'القرآن والصيام',
+        question: 'كم عدد سجدات التلاوة في القرآن؟',
+        options: ['15 سجدة', '14 سجدة', '30 سجدة', '7 سجدات'],
+        correct: 0,
+        explanation: 'صحيح! هناك 15 سجدة تلاوة 📖'
+      },
+      {
+        category: 'الرؤية الشرعية',
+        question: 'يجب على الحاكم تحري رؤية هلال رمضان',
+        options: ['صحيح', 'خطأ', 'أحياناً', 'غير معروف'],
+        correct: 0,
+        explanation: 'نعم! تحري الهلال واجب شرعي 🌙'
+      },
+      {
+        category: 'حكم الصيام',
+        question: 'ما حكم من أراقَ الماء من السواك؟',
+        options: ['لا بأس في ذلك', 'يبطل صومه', 'عليه إطعام', 'عليه كفارة'],
+        correct: 0,
+        explanation: 'صحيح! السواك لا يبطل الصيام ✨'
+      },
+      {
+        category: 'الأحكام المتقدمة',
+        question: 'ما عدد أركان الصيام الأساسية؟',
+        options: ['النية والإمساك', 'النية فقط', 'الإمساك فقط', 'النية والوقت'],
+        correct: 0,
+        explanation: 'أحسنت! الركنان هما النية والإمساك 🕌'
+      },
+      {
+        category: 'الفضائل',
+        question: 'كل عمل ابن آدم له إلا الصيام فإنه لله',
+        options: ['صحيح', 'خطأ', 'أحياناً', 'ليس معروفاً'],
+        correct: 0,
+        explanation: 'نعم! هذا من فضائل الصيام العظيمة ⭐'
+      }
+    ];
+
+    // ============ متغيرات اللعبة ============
+    let playerName = '';
+    let gameMode = 'classic';
+    let difficulty = 'easy';
+    let currentQuestion = 0;
+    let score = 0;
+    let combo = 0;
+    let questions = [];
+    let isPaused = false;
+    let gameActive = true;
+    let timeRemaining = 0;
+    let correctAnswers = 0;
+    let totalAnswered = 0;
+    let timerInterval = null;
+    let allGameRecords = [];
+
+    // ============ دوال اللعبة ============
+    function selectMode(mode, btn) {
+      gameMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function selectDifficulty(level, btn) {
+      difficulty = level;
+      document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function updateStats() {
+      const totalGames = allGameRecords.length;
+      const bestScore = totalGames > 0 ? Math.max(...allGameRecords.map(r => r.score || 0)) : 0;
+      const totalAnswered = allGameRecords.reduce((sum, r) => sum + (r.answered || 0), 0) || 0;
+      const correctCount = allGameRecords.reduce((sum, r) => sum + (r.correct || 0), 0) || 0;
+      const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+
+      document.getElementById('stat-games').textContent = totalGames;
+      document.getElementById('stat-best').textContent = bestScore;
+      document.getElementById('stat-accuracy').textContent = accuracy + '%';
+    }
+
+    function startGame() {
+      playerName = document.getElementById('player-name').value.trim() || 'صديقي';
+      const selectedQuestions = difficulty === 'easy' ? easyQuestions : (difficulty === 'medium' ? mediumQuestions : hardQuestions);
+      const shuffled = [...selectedQuestions].sort(() => Math.random() - 0.5);
+      questions = shuffled.slice(0, 10);
+      
+      currentQuestion = 0;
+      score = 0;
+      combo = 0;
+      correctAnswers = 0;
+      totalAnswered = 0;
+      gameActive = true;
+      isPaused = false;
+      timeRemaining = gameMode === 'timed' ? 60 : 999999;
+
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      document.getElementById('pause-menu').classList.add('hidden');
+
+      updateModeDisplay();
+      showQuestion();
+
+      if (gameMode === 'timed') {
+        startTimer();
+      }
+    }
+
+    function updateModeDisplay() {
+      const modeTexts = {
+        'classic': '📚 الكلاسيكي',
+        'timed': '⏱️ مع الوقت (60 ثانية)',
+        'survival': '🔥 وضع البقاء'
+      };
+      document.getElementById('mode-display').textContent = modeTexts[gameMode];
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPaused && gameActive) {
+          timeRemaining--;
+          updateTimerDisplay();
+          if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            gameActive = false;
+            showResults();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      if (gameMode === 'timed') {
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        display.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        if (timeRemaining <= 10) {
+          display.classList.add('text-red-400', 'animate-pulse');
+        } else {
+          display.classList.remove('text-red-400', 'animate-pulse');
+        }
+      }
+    }
+
+    function showQuestion() {
+      if (!gameActive) return;
+      
+      const q = questions[currentQuestion];
+      const card = document.getElementById('question-card');
+      card.classList.remove('fade-in');
+      void card.offsetWidth;
+      card.classList.add('fade-in');
+
+      document.getElementById('current-score').textContent = score;
+      document.getElementById('combo-count').textContent = combo;
+      document.getElementById('question-count').textContent = `${currentQuestion + 1}/${questions.length}`;
+      const accuracy = totalAnswered > 0 ? Math.round((correctAnswers / totalAnswered) * 100) : 100;
+      document.getElementById('accuracy-display').textContent = accuracy + '%';
+
+      document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+      document.getElementById('question-type').textContent = q.category || 'اختر الإجابة الصحيحة';
+      document.getElementById('question-text').textContent = q.question;
+
+      const answersContainer = document.getElementById('answers-container');
+      answersContainer.innerHTML = '';
+
+      q.options.forEach((opt, index) => {
+        const colors = [
+          'from-blue-500 to-blue-600',
+          'from-green-500 to-green-600',
+          'from-purple-500 to-purple-600',
+          'from-orange-500 to-orange-600'
+        ];
+        const btn = document.createElement('button');
+        btn.className = `answer-btn btn-bounce w-full text-right bg-gradient-to-r ${colors[index % 4]} text-white text-lg font-bold py-4 px-6 rounded-2xl shadow-md hover:shadow-lg transition-all`;
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(index, q.correct);
+        answersContainer.appendChild(btn);
+      });
+
+      document.getElementById('feedback').classList.add('hidden');
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function checkAnswer(selected, correctIndex) {
+      if (!gameActive) return;
+      totalAnswered++;
+      const isCorrect = selected === correctIndex;
+      if (isCorrect) correctAnswers++;
+      
+      const points = (difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 15 : 20)) * (1 + combo * 0.5);
+      if (isCorrect) {
+        score += Math.floor(points);
+        combo++;
+      } else {
+        combo = 0;
+      }
+
+      const q = questions[currentQuestion];
+      showFeedback(isCorrect, q.explanation);
+      disableAnswers(selected, correctIndex);
+    }
+
+    function disableAnswers(selectedIndex, correctIndex) {
+      const buttons = document.querySelectorAll('.answer-btn');
+      buttons.forEach((btn, index) => {
+        btn.disabled = true;
+        btn.classList.remove('btn-bounce');
+        
+        if (index === correctIndex) {
+          btn.classList.remove('from-blue-500', 'to-blue-600', 'from-green-500', 'to-green-600', 'from-purple-500', 'to-purple-600', 'from-orange-500', 'to-orange-600');
+          btn.classList.add('from-emerald-500', 'to-emerald-600', 'correct-answer');
+          btn.textContent = btn.textContent + ' ✓';
+        } else if (index === selectedIndex && selectedIndex !== correctIndex) {
+          btn.classList.remove('from-blue-500', 'to-blue-600', 'from-green-500', 'to-green-600', 'from-purple-500', 'to-purple-600', 'from-orange-500', 'to-orange-600');
+          btn.classList.add('from-red-500', 'to-red-600', 'wrong-answer', 'opacity-70');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      const feedback = document.getElementById('feedback');
+      const feedbackText = document.getElementById('feedback-text');
+      const feedbackDetail = document.getElementById('feedback-detail');
+
+      feedback.classList.remove('hidden', 'bg-green-100', 'bg-red-100');
+      
+      if (isCorrect) {
+        feedback.classList.add('bg-green-100');
+        feedbackText.textContent = '🎉 أحسنت! إجابة صحيحة';
+        feedbackText.className = 'text-xl font-bold text-green-700';
+      } else {
+        feedback.classList.add('bg-red-100');
+        feedbackText.textContent = '😊 لا بأس، تابع التعلم';
+        feedbackText.className = 'text-xl font-bold text-red-700';
+      }
+      
+      feedbackDetail.textContent = explanation;
+      feedbackDetail.className = 'text-lg mt-2 text-gray-700';
+
+      document.getElementById('next-btn').classList.remove('hidden');
+      document.getElementById('next-btn').textContent = currentQuestion < questions.length - 1 ? 'التالي ➡️' : 'النتيجة 🏆';
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length && gameActive) {
+        showQuestion();
+      } else {
+        gameActive = false;
+        if (timerInterval) clearInterval(timerInterval);
+        showResults();
+      }
+    }
+
+    function pauseGame() {
+      isPaused = true;
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('pause-menu').classList.remove('hidden');
+    }
+
+    function resumeGame() {
+      isPaused = false;
+      document.getElementById('pause-menu').classList.add('hidden');
+      if (gameMode === 'timed') startTimer();
+    }
+
+    function restartFromPause() {
+      if (timerInterval) clearInterval(timerInterval);
+      startGame();
+    }
+
+    function exitToMenu() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('pause-menu').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    function showResults() {
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      const accuracy = totalAnswered > 0 ? Math.round((correctAnswers / totalAnswered) * 100) : 0;
+      
+      document.getElementById('final-score').textContent = score;
+      document.getElementById('result-correct').textContent = correctAnswers;
+      document.getElementById('result-accuracy').textContent = accuracy + '%';
+
+      const messages = [
+        { min: 0, max: 50, text: 'بداية جيدة! استمر في التعلم 📚' },
+        { min: 51, max: 100, text: 'عمل جيد! أنت تتقدم 🌟' },
+        { min: 101, max: 200, text: 'رائع جداً! 🏆' },
+        { min: 201, max: 999999, text: 'خارق! أنت أسطورة رمضان ⭐' }
+      ];
+
+      const message = messages.find(m => score >= m.min && score <= m.max);
+      document.getElementById('score-message').textContent = message.text;
+
+      allGameRecords.push({
+        name: playerName,
+        score: score,
+        correct: correctAnswers,
+        answered: totalAnswered,
+        difficulty: difficulty
+      });
+
+      updateStats();
+    }
+
+    function goToMenu() {
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc61fc61648517d',t:'MTc3MDgzNjc5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
